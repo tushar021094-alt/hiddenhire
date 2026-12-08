@@ -30,7 +30,7 @@ DECLARE
   suspicious boolean := false;
 BEGIN
   SELECT jobs.id, jobs.company_id, jobs.posted_by, jobs.source_type, jobs.title,
-         jobs.description, jobs.salary_min, jobs.salary_max, jobs.location,
+         jobs.description, jobs.salary_min, jobs.salary_max, jobs.location, jobs.application_url,
          companies.website, companies.verification_status
   INTO j
   FROM public.jobs
@@ -76,6 +76,10 @@ BEGIN
     score := score + 5; signals := signals || jsonb_build_array('company website available');
   ELSIF lower(coalesce(j.source_type,'')) = 'native' THEN
     score := score - 5; flags := flags || jsonb_build_array('company website not provided');
+  END IF;
+
+  IF nullif(trim(coalesce(j.application_url,'')), '') IS NULL OR j.application_url = '#' THEN
+    score := score - 20; flags := flags || jsonb_build_array('application destination is missing');
   END IF;
 
   IF nullif(trim(coalesce(j.title,'')), '') IS NULL THEN
