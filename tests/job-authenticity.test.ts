@@ -57,4 +57,17 @@ describe("job authenticity intelligence", () => {
     expect(result.verifiedRecruiter).toBe(false);
     expect(result.verifiedJob).toBe(true);
   });
+  
+  it("recognizes Workday provenance without claiming recruiter verification", () => {
+    const result = evaluateJobAuthenticity({
+      source: "workday",
+      company: "Accenture",
+      companyWebsite: "https://www.accenture.com",
+      applicationUrl: "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/role",
+      description: "Detailed job description ".repeat(20),
+    });
+    expect(result.sourceVerified).toBe(true);
+    expect(result.verifiedRecruiter).toBe(false);
+    expect(result.verifiedJob).toBe(true);
+  });
 });

@@ -27,7 +27,7 @@ export type JobAuthenticityInput = {
   moderationIssueCount?: number;
 };
 
-const TRUSTED_SOURCES = new Set(["greenhouse", "lever", "ashby", "workable", "companydiscovery"]);
+const TRUSTED_SOURCES = new Set(["greenhouse", "lever", "ashby", "workable", "workday", "companydiscovery"]);
 
 const SUSPICIOUS_PATTERNS = [
   /registration\s+fee/i,
